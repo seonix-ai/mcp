@@ -2,6 +2,20 @@
 
 All notable changes to the Seonix plugin and MCP client configuration.
 
+## 1.4.0 - 2026-12-01
+
+Every plan, Free included, and the agent hands its own work to Seonix.
+
+- The server works on every Seonix plan, the Free plan included. Only Seonix's own automatic fixes need a paid plan: `apply_fix`, `get_fix_run` and `rollback_fix` (`plan_required` without one). `start_scan` works on Free (100 pages, 2 scans a day per site). Search Console and Google Analytics are connected by the user in the Seonix dashboard (`gsc_status` / `ga4_status` carry the link); after that the `gsc_*` and `ga4_*` tools return data, on Free too.
+- New tool `add_site(url, name?)`: adds the user's own website to the account as a project and starts its first Site Health scan (100 pages on Free). A site the account already has is returned, not duplicated, so an account with no project is no longer a dead end.
+- New tool `save_article(title, html, ...)`: stores an article the agent wrote as a draft in the project. Seonix does not write or rewrite anything: it keeps the text, scores it with its deterministic SEO and readability checks and returns the failing ones. Markup outside plain article content is removed. `article_id` replaces the text of an article this tool stored earlier; articles written in Seonix or imported from the site cannot be overwritten by it.
+- New tools `publish_article(article_id, channel_id?, publish_at?, confirmed_by_owner)` and `unschedule_article(article_id)`: queue an article for the connected website, now or at `publish_at`, and take back a queued publication that has not gone out yet. Publishing needs both the user's switch for that site in the dashboard ("Let my AI assistant publish", off by default; `owner_setting_required` with the link until then) and their yes for that article (`owner_confirmation_required` without `confirmed_by_owner`). `unschedule_article` cannot take a page off the site.
+- New tool `save_plan(topics, confirmed_by_owner?)`: puts a content plan the agent made with the user on the calendar, up to 31 topics per call. With the autopilot off (always on Free) the topics are the user's own plan and Seonix writes nothing; in draft mode Seonix would write them itself, so the tool asks for the user's yes first; when the autopilot also publishes by itself, the tool refuses and topics are added in the dashboard.
+- New tool `set_site_dna(...)`: stores the site profile the agent worked out with the user. Only passed fields change; replacing a field that already has a value needs `confirm_overwrite` after the user saw the current value.
+- Free limits: 3 sites added through an agent; per site a month 20 stored articles, 8 publications and 60 plan topics; 3 page checks a day.
+- Seonix runs no AI of its own for these tools: the agent is the writer and the planner; Seonix stores, checks, schedules and publishes. Seonix's own AI writing stays in the Seonix dashboard on paid plans.
+- 54 tools (48 before), still twelve playbooks. `seonix-seo` offers `add_site` when the account has no site; `seonix-content` is now site profile, topic, the agent's own article, `save_article`, then `publish_article` with the owner's switch and yes, and `save_plan` for the calendar; `seonix-fix-site` changes only its `plan_required` line. The descriptions, capabilities and review test cases say the same.
+
 ## 1.3.0 - 2026-11-18
 
 A first answer before any setup, and answers the agent can repeat as they are.

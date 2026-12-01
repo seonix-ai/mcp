@@ -1,7 +1,7 @@
 {
   "name": "seonix",
-  "version": "1.3.0",
-  "description": "Check any page for SEO problems and connect your Seonix project: Site Health and fix plan, Google Search Console, keywords, articles and SEO playbooks, with skills that work through Site Health findings without breaking what already ranks, and draft content through Seonix.",
+  "version": "1.4.0",
+  "description": "Check any page for SEO problems, add your site to Seonix and read its Site Health, fix plan, Google Search Console, keywords and SEO playbooks. Your agent can hand the articles and content plan it wrote to Seonix, which scores them, keeps the calendar and publishes to your connected site after you allow it. The skills work through findings without breaking what already ranks.",
   "author": {
     "name": "Seonix",
     "email": "info@seonix.ai",
@@ -16,14 +16,18 @@
   "interface": {
     "displayName": "Seonix",
     "shortDescription": "SEO and AI-search visibility",
-    "longDescription": "Seonix grows organic and AI-search visibility for a website on autopilot. This plugin connects the agent to your Seonix project over MCP: Site Health and the prioritised fix plan, Google Search Console, keyword clusters and the content calendar, articles and draft scoring, and twelve SEO playbooks. Write actions (start a scan, apply or roll back a Seonix fix on WordPress, mark an issue as intentional) run only after you confirm. Requires a Seonix account with at least one project added at app.seonix.ai.",
+    "longDescription": "Seonix grows organic and AI-search visibility for a website. This plugin connects the agent to your Seonix account over MCP. It can check one public page with no setup, add your website to Seonix and start its first Site Health scan, and read the Site Health report and fix plan, Google Search Console and Google Analytics (once you connect them in Seonix), keyword clusters, the content calendar and articles, and twelve SEO playbooks. The agent is the writer and the planner: it can store an article it wrote as a draft and get it scored with Seonix SEO checks, put a content plan on the calendar and save the site profile; Seonix runs no AI of its own for these tools. Publishing to your connected site happens only after you turned on 'Let my AI assistant publish' for that site in Seonix and said yes for the article. Every write action runs only after you confirm. A free Seonix account is enough; Seonix's own automatic fixes on WordPress need a paid Seonix plan.",
     "developerName": "Seonix",
     "category": "Productivity",
     "capabilities": [
-      "Read the Site Health report and prioritised fix plan",
+      "Check one public page for SEO problems",
+      "Add your website to Seonix and scan it (with confirmation)",
+      "Read the Site Health report and fix plan",
       "Read Google Search Console queries, pages and opportunities",
       "Browse keywords, clusters, calendar and articles",
-      "Score a draft with Seonix SEO checks",
+      "Store an article the agent wrote and score it with Seonix SEO checks",
+      "Publish it to your connected site (your switch in Seonix and your yes)",
+      "Put a content plan on the calendar and save the site profile",
       "Start scans and apply Seonix fixes with confirmation"
     ],
     "websiteURL": "https://seonix.ai/mcp",
@@ -31,9 +35,9 @@
     "privacyPolicyURL": "https://seonix.ai/privacy-policy",
     "termsOfServiceURL": "https://seonix.ai/terms-of-use",
     "defaultPrompt": [
-      "What are the biggest SEO problems on my site right now?",
-      "Which search queries are close to page one and worth a push?",
-      "Check this draft against my site's SEO rules before I publish it."
+      "Check this page of my shop for SEO problems.",
+      "Add my site to Seonix and tell me what to fix first.",
+      "Which search queries are close to page one, and which page ranks for each?"
     ],
     "brandColor": "#A835F6",
     "logo": "./assets/logo-512.png",
