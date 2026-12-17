@@ -2,6 +2,12 @@
 
 All notable changes to the Seonix plugin and MCP client configuration.
 
+## 1.4.1 - 2026-12-17
+
+Packaging only, no tool changes.
+
+- The plugin folder now holds only file types the Claude plugin directory accepts from every publisher: `plugins/seonix/assets/logo.svg` and `plugins/seonix/.codexignore` are gone. Cursor shows `assets/logo-512.png` (the same logo). The ZIP for the OpenAI portal already left `.DS_Store` out on its own.
+
 ## 1.4.0 - 2026-12-01
 
 Every plan, Free included, and the agent hands its own work to Seonix.

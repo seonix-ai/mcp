@@ -1,7 +1,7 @@
 {
   "name": "seonix",
   "displayName": "Seonix",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Check any page for SEO problems, add your site to Seonix and read its Site Health, fix plan, Google Search Console, keywords and SEO playbooks. Your agent can hand the articles and content plan it wrote to Seonix, which scores them, keeps the calendar and publishes to your connected site after you allow it. The skills work through findings without breaking what already ranks.",
   "author": {
     "name": "Seonix",

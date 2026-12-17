@@ -157,7 +157,7 @@ plugins/seonix/
   .codex-plugin/plugin.json         Codex compatibility manifest
   .cursor-plugin/plugin.json        Cursor plugin manifest
   skills/                           seonix-seo, seonix-fix-site, seonix-content
-  assets/                           logo.svg, logo-512.png, logo-256.png, icon-128.png
+  assets/                           logo-512.png, logo-256.png, icon-128.png (PNG only: the Claude directory refuses SVG from unverified publishers)
 scripts/                            build-codex-zip.sh, validate-schemas.py
 ```
 
