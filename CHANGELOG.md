@@ -2,6 +2,14 @@
 
 All notable changes to the Seonix plugin and MCP client configuration.
 
+## 1.4.2 - 2026-12-18
+
+Packaging only, no tool changes.
+
+- The plugin folder holds one image, the Claude icon at `plugins/seonix/.claude-plugin/icon.png` (the same 512 px logo), and no text that names an image: the Claude plugin directory accepts nothing more in a new plugin. `.claude-plugin/plugin.json` points `icon` there.
+- `logo-512.png`, `logo-256.png` and `icon-128.png` moved to the repository's root `assets/`. The Cursor marketplace shows `assets/logo-512.png`; the Cursor and Codex plugin manifests no longer carry a logo of their own.
+- `make codex-zip` adds `interface.logo`, `interface.composerIcon` and `assets/` to the OpenAI ZIP from the root `assets/`, so the ZIP is the same as before. `make validate` fails if an image or a text naming one comes back into the plugin folder.
+
 ## 1.4.1 - 2026-12-17
 
 Packaging only, no tool changes.

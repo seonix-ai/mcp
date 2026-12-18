@@ -157,11 +157,12 @@ plugins/seonix/
   .codex-plugin/plugin.json         Codex compatibility manifest
   .cursor-plugin/plugin.json        Cursor plugin manifest
   skills/                           seonix-seo, seonix-fix-site, seonix-content
-  assets/                           logo-512.png, logo-256.png, icon-128.png (PNG only: the Claude directory refuses SVG from unverified publishers)
+  .claude-plugin/icon.png           Claude directory icon: the only image the plugin folder may hold
+assets/                             logo-512.png, logo-256.png, icon-128.png (Cursor marketplace logo; the OpenAI ZIP takes them from here)
 scripts/                            build-codex-zip.sh, validate-schemas.py
 ```
 
-`make validate` runs `claude plugin validate --strict` on the marketplace and the plugin and checks `plugin.json` / `mcp.json` against the Agent Plugins schemas; `make codex-zip` builds `dist/seonix-codex-plugin.zip` (plugin.json, mcp.json, skills/, assets/) for the OpenAI submission portal.
+`make validate` runs `claude plugin validate --strict` on the marketplace and the plugin and checks `plugin.json` / `mcp.json` against the Agent Plugins schemas; `make codex-zip` builds `dist/seonix-codex-plugin.zip` (plugin.json, mcp.json, skills/, assets/) for the OpenAI submission portal, adding the logo and composer icon from the root `assets/`. Keep images and text that names an image out of `plugins/seonix` (the Claude directory refuses a new plugin with anything but its icon there); `make validate` checks it.
 
 ## Links
 

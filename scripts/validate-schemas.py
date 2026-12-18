@@ -158,12 +158,31 @@ def main() -> int:
     cross: list[str] = []
     oai = plugin.get("extensions", {}).get("com.openai", {})
     iface = oai.get("interface", {})
+    # Logos are added to the OpenAI ZIP by build-codex-zip.sh from the root
+    # assets/; the plugin folder itself carries no image but the Claude icon and
+    # no text naming an image (Claude directory rule for a new plugin).
     for key in ("logo", "composerIcon"):
-        p = iface.get(key)
-        if not p:
-            cross.append(f"interface.{key} missing")
-        elif not (ROOT / p).is_file():
-            cross.append(f"interface.{key} -> {p} not found")
+        if iface.get(key):
+            cross.append(f"interface.{key} must not be in the repo plugin.json (the ZIP build adds it)")
+    for name in ("logo-512.png", "icon-128.png"):
+        if not (ROOT.parent.parent / "assets" / name).is_file():
+            cross.append(f"assets/{name} not found (needed by the OpenAI ZIP)")
+    image_ext = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg", ".ttf", ".otf", ".woff", ".woff2")
+    claude_icon = ROOT / ".claude-plugin" / "icon.png"
+    for f in sorted(ROOT.rglob("*")):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(ROOT).as_posix()
+        if f.suffix.lower() in image_ext:
+            if f != claude_icon:
+                cross.append(f"{rel}: image or font in the plugin folder (only .claude-plugin/icon.png may be there)")
+            continue
+        if rel == ".claude-plugin/plugin.json":
+            continue
+        text = f.read_text(errors="ignore")
+        hit = re.search(r"[\w./-]+\.(?:png|jpe?g|gif|webp|ico|svg)\b", text, re.IGNORECASE)
+        if hit:
+            cross.append(f"{rel}: names an image file ({hit.group(0)})")
     skill = oai.get("onboardingSkill")
     if skill and not (ROOT / skill).is_file():
         cross.append(f"onboardingSkill -> {skill} not found")
