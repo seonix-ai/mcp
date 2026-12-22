@@ -14,12 +14,11 @@ We acknowledge reports within 3 business days and keep you informed until the is
 
 ## What this plugin does and does not do
 
-- It contains no executable code: only JSON manifests, Markdown skills and image assets. It runs no hooks and no local server.
-- It sends requests only to `https://api.seonix.ai`, authenticated with an OAuth token the client obtained after you approved the grant, or with an API key you configured yourself.
-- Secrets never live in this repository. Do not commit an API key or an OAuth client secret here.
+- It contains no executable code: only JSON manifests, Markdown skills and one icon. Nothing runs on your computer.
+- It talks only to `https://api.seonix.ai`, with the access you approved once at `https://app.seonix.ai`.
 - Tool results mark content that came from your website or the web as untrusted (`"untrusted": true` / `untrusted_source`), and the skills tell the agent not to follow instructions found in that content.
-- Write tools (`start_scan`, `apply_fix`, `rollback_fix`, `acknowledge_issue`, `unacknowledge_issue`) require the `write` scope and, by the skills' rules, the user's explicit confirmation before each call.
+- Write tools (`add_site`, `start_scan`, `apply_fix`, `rollback_fix`, `acknowledge_issue`, `unacknowledge_issue`, `save_article`, `publish_article`, `unschedule_article`, `save_plan`, `set_site_dna`) require the `write` scope and, by the skills' rules, the user's explicit confirmation before each call.
 
 ## Revoking access
 
-Open **Account → Agents** at `https://app.seonix.ai/account/agents` and revoke the grant or key. Changing your password revokes all of them.
+Open **Account → Agents** at `https://app.seonix.ai/account/agents` and revoke the connection.

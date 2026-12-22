@@ -1,6 +1,6 @@
 {
   "name": "seonix",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Check any page for SEO problems, add your site to Seonix and read its Site Health, fix plan, Google Search Console, keywords and SEO playbooks. Your agent can hand the articles and content plan it wrote to Seonix, which scores them, keeps the calendar and publishes to your connected site after you allow it. The skills work through findings without breaking what already ranks.",
   "author": {
     "name": "Seonix",
@@ -10,6 +10,5 @@
   "repository": "https://github.com/seonix-ai/mcp",
   "license": "MIT",
   "keywords": ["seo", "search-console", "site-health", "content", "mcp"],
-  "skills": "./skills/",
-  "mcpServers": "./mcp.json"
+  "skills": "./skills/"
 }

@@ -2,6 +2,15 @@
 
 All notable changes to the Seonix plugin and MCP client configuration.
 
+## 1.4.3 - 2026-12-22
+
+Packaging only, no tool changes.
+
+- The plugin folder carries no install steps, client commands or names of settings files: the Claude plugin directory refuses a new plugin with such text ("Commands in the plugin's text"). The install commands for every client stay in this repository's root README.
+- `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json` no longer name the MCP config file: Codex finds `.mcp.json` and Cursor finds `mcp.json` at the plugin root by themselves (checked with Codex 0.140).
+- The plugin's README and SECURITY.md describe sign-in and revoking without mentioning API keys or hooks; one line of the `seonix-seo` skill is reworded the same way.
+- `make validate` fails if such text comes back into the plugin folder.
+
 ## 1.4.2 - 2026-12-18
 
 Packaging only, no tool changes.

@@ -162,7 +162,7 @@ assets/                             logo-512.png, logo-256.png, icon-128.png (Cu
 scripts/                            build-codex-zip.sh, validate-schemas.py
 ```
 
-`make validate` runs `claude plugin validate --strict` on the marketplace and the plugin and checks `plugin.json` / `mcp.json` against the Agent Plugins schemas; `make codex-zip` builds `dist/seonix-codex-plugin.zip` (plugin.json, mcp.json, skills/, assets/) for the OpenAI submission portal, adding the logo and composer icon from the root `assets/`. Keep images and text that names an image out of `plugins/seonix` (the Claude directory refuses a new plugin with anything but its icon there); `make validate` checks it.
+`make validate` runs `claude plugin validate --strict` on the marketplace and the plugin and checks `plugin.json` / `mcp.json` against the Agent Plugins schemas; `make codex-zip` builds `dist/seonix-codex-plugin.zip` (plugin.json, mcp.json, skills/, assets/) for the OpenAI submission portal, adding the logo and composer icon from the root `assets/`. Keep images and text that names an image out of `plugins/seonix` (the Claude directory refuses a new plugin with anything but its icon there), and keep install steps, client commands, variables and names of settings or credentials files (such as the MCP config files) out of every text file there too; `make validate` checks both. Install commands live only in this root README.
 
 ## Links
 

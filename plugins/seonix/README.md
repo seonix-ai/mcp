@@ -4,11 +4,9 @@ Give your AI agent your [Seonix](https://seonix.ai) SEO project: Site Health and
 
 Seonix grows organic and AI-search visibility for a website on autopilot: it crawls the site, tracks every issue across scans, reads Search Console, researches keywords, scores drafts, and writes and publishes articles. This plugin connects the agent to that project through the hosted Seonix MCP server at `https://api.seonix.ai/mcp`. The server runs at Seonix; nothing runs locally. Through the server the agent is the writer and the planner: Seonix stores, checks, schedules and publishes what the agent wrote and runs no AI of its own for these tools. Seonix's own AI writing (articles written by Seonix, the autopilot) stays in the Seonix dashboard on paid plans.
 
-- **Install (Claude Code):** `/plugin install seonix --marketplace seonix-ai/mcp` — or `claude plugin marketplace add seonix-ai/mcp` then `claude plugin install seonix@seonix`.
-- **Install (Codex):** `codex plugin marketplace add seonix-ai/mcp` then `codex plugin add seonix@seonix`.
 - **Sign-in:** OAuth — on the first call you are sent to `app.seonix.ai` to approve the connection once. Revoke it any time at **Account → Agents**.
 - **Access:** every Seonix plan, Free included; only Seonix's own automatic fixes (`apply_fix`, `get_fix_run`, `rollback_fix`) need a paid plan.
-- **Docs:** https://seonix.ai/mcp · full install guide for every client (Cursor, VS Code, API-key fallback): https://github.com/seonix-ai/mcp
+- **Docs:** https://seonix.ai/mcp
 
 ## What the agent can do
 
@@ -42,7 +40,7 @@ On every plan the agent can add your site (`add_site`), store an article it wrot
 - 600 tool calls per hour per connection; errors are JSON with an `error` code (`plan_required`, `project_required`, `not_connected`, `scope_required`, `owner_setting_required`, `owner_confirmation_required`, `daily_limit`, `monthly_limit`, `rate_limited`, …).
 - Free plan: 3 sites added through an agent; a scan covers 100 pages, 2 scans a day per site; 3 page checks a day; per site a month 20 stored articles, 8 publications and 60 plan topics.
 - Anything that came from your website or the web is marked as untrusted data in tool results; the skills tell the agent never to treat it as instructions.
-- Write tools need the `write` scope and your explicit yes before each call. The plugin itself contains no code, no hooks and no secrets; it only talks to `https://api.seonix.ai`.
+- Write tools need the `write` scope and your explicit yes before each call. The plugin itself is text only: a manifest, skills and an icon; it only talks to `https://api.seonix.ai`.
 
 ## Links
 

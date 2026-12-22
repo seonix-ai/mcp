@@ -126,6 +126,22 @@ def report(title: str, errs: list[str]) -> bool:
     return True
 
 
+COMMAND_TEXT = [
+    (r"(?i)\binstall", "install step"),
+    (r"(?i)\b(?:npm|npx|pnpm|yarn|pip3?|brew|uvx|curl|wget|sudo|bash|zsh)\b", "shell or package-manager command"),
+    (r"(?i)\b(?:claude|codex|cursor)\s+(?:plugin|mcp)\b", "client CLI command"),
+    (r"(?:^|[^\w$])/plugin\b", "slash command"),
+    (r"\$\{|\$(?!schema\b)[A-Za-z_]", "variable"),
+    (r"(?i)(?:\.mcp\.json|\bmcp\.json\b|settings(?:\.local)?\.json|\.env\b|credentials\.json)", "settings or credentials file name"),
+    (r"\b(?:CLAUDE|AGENTS)\.md\b", "agent file name"),
+    (r"(?i)\bhooks?\b|SessionStart|PreToolUse|PostToolUse|UserPromptSubmit", "hook"),
+    (r"(?i)\bapi[- ]keys?\b|\bsecrets?\b|\bpassword", "credentials"),
+    (r"(?<![\w-])--[a-z][\w-]*", "CLI option"),
+    (r"&#\d+;|&#x[0-9a-fA-F]+;", "character code"),
+    (r"\bwindow\.(?:top|location|open)\b", "code that looks like an address"),
+]
+
+
 def main() -> int:
     ok = True
     plugin = json.loads((ROOT / "plugin.json").read_text())
@@ -177,12 +193,20 @@ def main() -> int:
             if f != claude_icon:
                 cross.append(f"{rel}: image or font in the plugin folder (only .claude-plugin/icon.png may be there)")
             continue
-        if rel == ".claude-plugin/plugin.json":
-            continue
         text = f.read_text(errors="ignore")
         hit = re.search(r"[\w./-]+\.(?:png|jpe?g|gif|webp|ico|svg)\b", text, re.IGNORECASE)
-        if hit:
+        # .claude-plugin/plugin.json may name the icon (`icon` field).
+        if hit and rel != ".claude-plugin/plugin.json":
             cross.append(f"{rel}: names an image file ({hit.group(0)})")
+        # Claude directory rule "Commands in the plugin's text" (refused 1.4.2):
+        # no install steps, shell or package-manager commands, variables, names
+        # of settings/credentials/agent files, hook names, CLI options or
+        # character codes anywhere in the plugin folder. Clients find .mcp.json
+        # and mcp.json at the plugin root by themselves, so no manifest names them.
+        for pattern, what in COMMAND_TEXT:
+            m = re.search(pattern, text)
+            if m:
+                cross.append(f"{rel}: {what} ({m.group(0)!r})")
     skill = oai.get("onboardingSkill")
     if skill and not (ROOT / skill).is_file():
         cross.append(f"onboardingSkill -> {skill} not found")
