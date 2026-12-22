@@ -9,8 +9,9 @@ You are the writer and the planner. Seonix runs no AI of its own for these
 tools: it stores what you wrote, scores it with the same deterministic
 checks the dashboard uses, keeps the calendar and publishes to the user's
 connected website (WordPress, Shopify, Webflow, Ghost and Wix, and any site
-through its Custom API). Articles written by Seonix itself and the autopilot
-stay in the Seonix dashboard on paid plans; do not offer them from here.
+through its Custom API). On a paid plan Seonix can also write the article
+itself (`generate_article`): use it only when the user asks for that, since
+it spends the plan's monthly articles.
 
 ## 1. Read the site profile
 

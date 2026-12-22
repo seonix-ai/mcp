@@ -1,8 +1,8 @@
 {
   "name": "seonix",
   "displayName": "Seonix",
-  "version": "1.4.4",
-  "description": "Check any page for SEO problems, add your site to Seonix and read its Site Health, fix plan, Google Search Console, keywords and SEO playbooks. Your agent can hand the articles and content plan it wrote to Seonix, which scores them, keeps the calendar and publishes to your connected site after you allow it. The skills work through findings without breaking what already ranks.",
+  "version": "1.4.5",
+  "description": "SEO for your website: check any page, run a Site Health audit and get a fix plan, read Google Search Console and Google Analytics, find keywords, and write, score and publish articles to WordPress, Shopify, Webflow, Ghost or Wix. The agent changes your site only after you say yes.",
   "author": {
     "name": "Seonix",
     "email": "info@seonix.ai",
@@ -11,7 +11,7 @@
   "homepage": "https://seonix.ai/mcp",
   "repository": "https://github.com/seonix-ai/mcp",
   "license": "MIT",
-  "keywords": ["seo", "search-console", "site-health", "content", "mcp"],
+  "keywords": ["seo", "site-audit", "search-console", "google-analytics", "keyword-research", "content", "wordpress", "shopify", "ai-search", "mcp"],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://seonix.ai/mcp",
   "supportUrl": "https://github.com/seonix-ai/mcp/issues",

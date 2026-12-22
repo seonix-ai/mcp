@@ -10,9 +10,9 @@
     {
       "name": "seonix",
       "source": "./plugins/seonix",
-      "description": "Check any page for SEO problems, add your site to Seonix and read its Site Health, fix plan, Google Search Console, keywords and SEO playbooks. Your agent can hand the articles and content plan it wrote to Seonix, which scores them, keeps the calendar and publishes to your connected site after you allow it. The skills work through findings without breaking what already ranks.",
+      "description": "SEO for your website: check any page, run a Site Health audit and get a fix plan, read Google Search Console and Google Analytics, find keywords, and write, score and publish articles to WordPress, Shopify, Webflow, Ghost or Wix. The agent changes your site only after you say yes.",
       "category": "seo",
-      "tags": ["seo", "search-console", "site-health", "content", "mcp"]
+      "tags": ["seo", "site-audit", "search-console", "google-analytics", "keyword-research", "content", "wordpress", "shopify", "ai-search", "mcp"]
     }
   ]
 }

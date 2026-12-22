@@ -6,14 +6,20 @@ Seonix grows organic and AI-search visibility for a website on autopilot: it cra
 
 - **MCP endpoint:** `https://api.seonix.ai/mcp` (Streamable HTTP, remote)
 - **Sign-in:** OAuth — the agent sends you to `app.seonix.ai` to approve once; no key to paste
-- **Access:** every Seonix plan, Free included; only Seonix's own automatic fixes (`apply_fix`, `get_fix_run`, `rollback_fix`) need a paid plan
+- **Access:** every Seonix plan, Free included; the tools where Seonix's own AI or paid data does the work need a paid plan (`plan_required`)
 - **Docs:** https://seonix.ai/mcp · agent-readable manifest: https://seonix.ai/mcp.md
 
 Looking for the free, open-source **local** auditor instead (audits any website, no account)? That is [seonix-ai/seonix-mcp](https://github.com/seonix-ai/seonix-mcp).
 
 ## Install
 
+### Claude (claude.ai, desktop, mobile, Cowork)
+
+Seonix is in the Claude directory: open https://claude.ai/directory/connectors/seonix, press **Connect** and approve the sign-in once.
+
 ### Claude Code
+
+Seonix is also in the Claude plugin directory. Or from this repository:
 
 ```bash
 claude plugin marketplace add seonix-ai/mcp
@@ -29,7 +35,7 @@ codex plugin marketplace add seonix-ai/mcp
 codex plugin add seonix@seonix
 ```
 
-The plugin is also submitted to the OpenAI plugin directory; once it is listed there, install it from the directory in ChatGPT or Codex instead.
+Seonix is also in the ChatGPT plugin directory; the link is on https://seonix.ai/mcp.
 
 ### Cursor
 
@@ -50,10 +56,6 @@ Cursor also loads this repository as a plugin marketplace (`.cursor-plugin/marke
 ```json
 { "servers": { "seonix": { "type": "http", "url": "https://api.seonix.ai/mcp" } } }
 ```
-
-### Claude.ai and ChatGPT
-
-Connect Seonix from the connector / plugin directories of each product once the listings are live. Until then, use one of the clients above.
 
 ### Any other MCP client
 
@@ -85,20 +87,25 @@ Use `https://api.seonix.ai/mcp/p/<project id>` as the URL and every call is scop
 
 ## What the agent can do
 
-54 tools (43 read, 11 write) and 12 SEO playbooks served as MCP prompts, resources and the `get_playbook` tool.
+98 tools and the SEO playbooks, served as MCP prompts, resources and the `get_playbook` tool. The full reference is at https://seonix.ai/mcp.
 
 | Area | Tools |
 |---|---|
 | One page, no project | `check_page` |
-| Account & projects | `get_account`, `list_projects`, `get_project`, `get_plan_status`, `get_site_dna`, `get_seo_progress` |
-| Site Health | `get_site_health`, `get_fix_plan`, `list_issues`, `get_issue`, `get_remediation_profile`, `list_scans`, `get_scan_status`, `get_page_changes`, `get_results` |
-| Search Console | `gsc_status`, `gsc_top_queries`, `gsc_top_pages`, `gsc_page_queries`, `gsc_opportunities`, `gsc_coverage`, `gsc_impact`, `gsc_timeseries` |
-| Google Analytics 4 | `ga4_status`, `ga4_traffic`, `ga4_sources`, `ga4_pages`, `ga4_ai_traffic` |
-| Keywords & content | `list_keyword_candidates`, `list_clusters`, `get_cluster`, `get_calendar`, `list_articles`, `get_article`, `analyze_seo`, `score_article`, `list_channels`, `get_blog_integration_guide` |
-| AI search | `get_ai_visibility` |
+| Account & projects | `get_account`, `list_projects`, `get_project`, `get_plan_status`, `get_seo_progress`, `get_site_dna`, `set_site_dna`, `add_site` |
+| Site Health | `get_site_health`, `get_fix_plan`, `list_issues`, `get_issue`, `get_remediation_profile`, `list_scans`, `get_scan_status`, `get_page_changes`, `list_site_pages`, `list_products`, `start_scan`, `acknowledge_issue`, `unacknowledge_issue` |
+| Seonix's own fixes on WordPress (paid plans) | `apply_fix`, `get_fix_run`, `rollback_fix` |
+| Connect Google | `google_status`, `google_connect_link`, `google_link_project`, `gsc_list_properties`, `gsc_select_property`, `ga4_list_properties`, `ga4_select_property` |
+| Put Search Console and GA4 on the site | `gsc_verification`, `gsc_add_site`, `gsc_verify_site`, `gsc_submit_sitemap`, `gsc_inspect_url`, `ga4_setup`, `ga4_check_tag` |
+| Search Console data | `gsc_status`, `gsc_top_queries`, `gsc_top_pages`, `gsc_page_queries`, `gsc_opportunities`, `gsc_coverage`, `gsc_impact`, `gsc_timeseries` |
+| Google Analytics 4 data | `ga4_status`, `ga4_traffic`, `ga4_sources`, `ga4_pages`, `ga4_ai_traffic` |
+| Research | `list_keyword_candidates`, `search_keywords`, `get_keyword`, `list_clusters`, `get_cluster`, `get_topic_research`, `list_competitors`, `get_content_gaps`; paid plans: `start_keyword_research`, `research_topic` |
+| Content plan | `get_calendar`, `save_plan`, `update_plan_item`, `delete_plan_item`, `get_autopilot`, `pause_autopilot`; paid plans: `set_autopilot` |
+| The agent writes, Seonix scores | `get_writing_brief`, `analyze_seo`, `save_article`, `update_article`, `score_article`, `list_article_revisions`, `restore_article_revision`, `delete_article` |
+| Articles & publishing | `list_articles`, `get_article`, `list_channels`, `publish_article`, `republish_article`, `unschedule_article`, `get_results`, `get_ai_visibility`, `get_blog_integration_guide` |
+| Seonix writes (paid plans) | `generate_article`, `refine_article_seo`, `review_article`, `edit_article_with_ai`; `get_job_status` follows a run |
+| Images | `list_article_images`, `set_article_cover`, `insert_article_image`, `remove_article_image`; paid plans: `generate_article_images` (not offered to Claude) |
 | Playbooks | `list_playbooks`, `get_playbook` |
-| Write (scope `write`, confirmed per call) | `add_site`, `start_scan`, `acknowledge_issue`, `unacknowledge_issue`, `save_article`, `publish_article`, `unschedule_article`, `save_plan`, `set_site_dna` |
-| Seonix's own fixes on WordPress (paid plan; scope `write`, confirmed per call) | `apply_fix`, `rollback_fix` (`get_fix_run` reads a fix run) |
 
 What the agent hands to Seonix, on every plan. Seonix runs no AI of its own for these tools: the agent is the writer and the planner; Seonix stores, checks, schedules and publishes.
 
@@ -107,7 +114,7 @@ What the agent hands to Seonix, on every plan. Seonix runs no AI of its own for 
 - `publish_article` queues an article for your connected website, now or at `publish_at`. It needs both: you turned on "Let my AI assistant publish" for that site in the Seonix dashboard (AI agents & MCP page, off by default; `owner_setting_required` with the link until then), and your yes for that article (`confirmed_by_owner`; `owner_confirmation_required` without it). `unschedule_article` takes back a queued publication that has not gone out yet; it cannot take a page off the site.
 - `save_plan` puts a content plan the agent made with you on the project's calendar, up to 31 topics per call. While the project's autopilot is off (always on Free) the topics are your own plan and Seonix writes nothing. With the autopilot on in draft mode Seonix would write those topics itself, so the tool asks for your yes first; when the autopilot also publishes by itself, the tool refuses and you add topics in the dashboard.
 - `set_site_dna` stores the site profile the agent worked out with you. Only the passed fields change; replacing a field that already has a value needs `confirm_overwrite` after you saw the current value.
-- Search Console and Google Analytics are connected by you in the Seonix dashboard; `gsc_status` / `ga4_status` carry the link. After that the `gsc_*` and `ga4_*` tools return data, on Free too.
+- Search Console and Google Analytics are connected by you: `google_status` says what is connected, `google_connect_link` gives you the sign-in link. After that the `gsc_*` and `ga4_*` tools return data, on Free too.
 
 Playbooks: `seo_review` (the entry point: a full audit-and-plan of the project), `promote_site_playbook`, `work_through_page`, `work_through_all_pages`, `fix_issues_in_code`, `safe_change_protocol` (change a page without losing its traffic), `keyword_map_site`, `internal_linking_plan`, `write_article_for_brief`, `striking_distance_plan`, `monthly_seo_report`, `connect_blog_to_seonix`.
 
@@ -130,7 +137,7 @@ In Claude Code they are `/seonix:seonix-seo`, `/seonix:seonix-fix-site` and `/se
 - 600 tool calls per hour per connection (handshakes and listings are free); `rate_limited` carries `retry_after_seconds`.
 - Free plan: 3 sites added through an agent; a scan covers 100 pages, 2 scans a day per site; 3 page checks a day; per site a month 20 stored articles, 8 publications and 60 plan topics. `daily_limit` and `monthly_limit` say when an allowance is used up.
 - Responses are compact by default (for example `get_fix_plan` returns 10 items with 3 URLs each); every tool has flags to widen them.
-- Errors come back as JSON with an `error` code: `unauthorized`, `plan_required` (Seonix's own fixes only), `project_required`, `project_not_found`, `not_connected`, `not_available`, `scope_required`, `owner_setting_required`, `owner_confirmation_required`, `daily_limit`, `monthly_limit`, `invalid_argument`, `not_found`, `conflict`, `rate_limited`, `internal`.
+- Errors come back as JSON with an `error` code: `unauthorized`, `plan_required`, `project_required`, `project_not_found`, `not_connected`, `not_available`, `scope_required`, `owner_setting_required`, `owner_confirmation_required`, `daily_limit`, `monthly_limit`, `invalid_argument`, `not_found`, `conflict`, `rate_limited`, `internal`.
 
 ## Security
 
@@ -159,10 +166,10 @@ plugins/seonix/
   skills/                           seonix-seo, seonix-fix-site, seonix-content
   .claude-plugin/icon.png           Claude directory icon: the only image the plugin folder may hold
 assets/                             logo-512.png, logo-256.png, icon-128.png (Cursor marketplace logo; the OpenAI ZIP takes them from here)
-scripts/                            build-codex-zip.sh, validate-schemas.py
+scripts/                            build-codex-zip.sh, validate-schemas.py, openai-submission.json (review cases and release notes for the OpenAI ZIP)
 ```
 
-`make validate` runs `claude plugin validate --strict` on the marketplace and the plugin and checks `plugin.json` / `mcp.json` against the Agent Plugins schemas; `make codex-zip` builds `dist/seonix-codex-plugin.zip` (plugin.json, mcp.json, skills/, assets/) for the OpenAI submission portal, adding the logo and composer icon from the root `assets/`. Keep images and text that names an image out of `plugins/seonix` (the Claude directory refuses a new plugin with anything but its icon there), and keep install steps, client commands, variables and names of settings or credentials files (such as the MCP config files) out of every text file there too; `make validate` checks both. Install commands live only in this root README.
+`make validate` runs `claude plugin validate --strict` on the marketplace and the plugin and checks `plugin.json` / `mcp.json` against the Agent Plugins schemas; `make codex-zip` builds `dist/seonix-codex-plugin.zip` (plugin.json, mcp.json, skills/, assets/) for the OpenAI submission portal, adding the logo and composer icon from the root `assets/`. Keep images and text that names an image out of `plugins/seonix` (the Claude directory refuses a new plugin with anything but its icon there), and keep install steps, client commands, variables and names of settings or credentials files (such as the MCP config files) out of every text file there too; `make validate` checks both. Install commands live only in this root README. Web addresses in the plugin folder belong only in its README and in link fields of the manifests: anywhere else they can stop an update of the live Claude plugin (`make validate` checks this too). Never move or rename `assets/logo-512.png` without checking the listings: they load it by address; use an address with a commit hash.
 
 ## Links
 

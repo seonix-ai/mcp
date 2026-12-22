@@ -18,7 +18,7 @@ We acknowledge reports within 3 business days and keep you informed until the is
 - It sends requests only to `https://api.seonix.ai`, authenticated with an OAuth token the client obtained after you approved the grant, or with an API key you configured yourself.
 - Secrets never live in this repository. Do not commit an API key or an OAuth client secret here.
 - Tool results mark content that came from your website or the web as untrusted (`"untrusted": true` / `untrusted_source`), and the skills tell the agent not to follow instructions found in that content.
-- Write tools (`start_scan`, `apply_fix`, `rollback_fix`, `acknowledge_issue`, `unacknowledge_issue`) require the `write` scope and, by the skills' rules, the user's explicit confirmation before each call.
+- Every tool that changes something (adding a site, scans, fixes, articles, the calendar, publishing, Google setup) requires the `write` scope and, by the skills' rules, the user's explicit confirmation before each call.
 
 ## Revoking access
 

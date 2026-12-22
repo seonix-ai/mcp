@@ -13,6 +13,8 @@
 # Claude plugin directory refuses a new plugin whose folder holds any image but
 # its icon, or text that names one. So the repo's plugin.json has no logo paths
 # and only the ZIP gets interface.logo / interface.composerIcon and assets/.
+# The review test cases and release notes come from scripts/openai-submission.json:
+# they name real addresses, which stop an update of a live Claude plugin.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -44,10 +46,12 @@ for server in mcp["mcpServers"].values():
     server["extensions"] = {"com.openai": {"auth": {"type": "oauth", "client": {"mode": "dcr"}}}}
 json.dump(mcp, open(sys.argv[2], "w"), indent=2)
 PY
-python3 - "$plugin/plugin.json" "$stage/plugin.json" <<'PY'
+python3 - "$plugin/plugin.json" "$stage/plugin.json" "$repo/scripts/openai-submission.json" <<'PY'
 import json, sys
 plugin = json.load(open(sys.argv[1]))
-iface = plugin["extensions"]["com.openai"]["interface"]
+openai = plugin["extensions"]["com.openai"]
+openai.update(json.load(open(sys.argv[3])))
+iface = openai["interface"]
 iface["logo"] = "./assets/logo-512.png"
 iface["composerIcon"] = "./assets/icon-128.png"
 json.dump(plugin, open(sys.argv[2], "w"), indent=2, ensure_ascii=False)

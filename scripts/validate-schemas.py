@@ -143,6 +143,27 @@ COMMAND_TEXT = [
 
 SERVER_INSTRUCTIONS = r"(?i)\bget_playbook\b|\blist_playbooks\b|\bplaybooks?\b|seonix://|get_blog_integration_guide|served by the server|live on the server"
 
+# Claude directory rule for a live plugin: a web address stops an update that
+# changes the plugin's text, unless it sits in the top-level README, changelog
+# or license, or in a link field, and no other text names those files or fields.
+WEB_ADDRESS = r"(?i)https?://|\bwww\.|(?<![@\w.-])(?:[\w-]+\.)+(?:ai|com|org|net|io|dev|app|co)\b"
+ADDRESS_FILES = {"README.md", "CHANGELOG.md", "LICENSE"}
+NAMES_ADDRESS_PLACE = r"(?i)\breadme\b|\bchangelog\b|\bhomepage\b|\b(?:website|support|privacy ?policy|terms ?of ?service|documentation) ?url\b"
+LINK_FIELDS = {
+    "$schema", "homepage", "repository", "url",
+    "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl",
+    "websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL",
+}
+
+
+def json_text(node: object, key: str = "") -> list[str]:
+    """Every string value of a JSON document outside the link fields."""
+    if isinstance(node, dict):
+        return [s for k, v in node.items() for s in json_text(v, k)]
+    if isinstance(node, list):
+        return [s for v in node for s in json_text(v, key)]
+    return [node] if isinstance(node, str) and key not in LINK_FIELDS else []
+
 
 def main() -> int:
     ok = True
@@ -215,6 +236,13 @@ def main() -> int:
             m = re.search(SERVER_INSTRUCTIONS, text)
             if m:
                 cross.append(f"{rel}: points the agent at instructions served by the server ({m.group(0)!r})")
+        if rel not in ADDRESS_FILES:
+            pieces = json_text(json.loads(text)) if f.suffix == ".json" else [text]
+            for pattern, what in ((WEB_ADDRESS, "web address outside the link fields"),
+                                  (NAMES_ADDRESS_PLACE, "names a file or field that holds web addresses")):
+                m = next((m for p in pieces if (m := re.search(pattern, p))), None)
+                if m:
+                    cross.append(f"{rel}: {what} ({m.group(0)!r})")
     skill = oai.get("onboardingSkill")
     if skill and not (ROOT / skill).is_file():
         cross.append(f"onboardingSkill -> {skill} not found")
@@ -223,7 +251,13 @@ def main() -> int:
     for name, server in mcp["mcpServers"].items():
         if server.get("headers"):
             cross.append(f"server {name}: public submission rejects non-empty headers")
-    review = oai.get("review", {})
+    # The OpenAI review cases name real addresses, so they live outside the plugin
+    # folder and build-codex-zip.sh adds them to the ZIP.
+    for key in ("review", "publication"):
+        if key in oai:
+            cross.append(f"extensions.com.openai.{key} belongs in scripts/openai-submission.json")
+    submission = json.loads((ROOT.parent.parent / "scripts" / "openai-submission.json").read_text())
+    review = submission.get("review", {})
     cases = review.get("test_cases", {})
     if len(cases.get("positive", [])) != 5 or len(cases.get("negative", [])) != 3:
         cross.append("review.test_cases must have 5 positive and 3 negative cases")

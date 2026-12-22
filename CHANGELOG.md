@@ -2,6 +2,15 @@
 
 All notable changes to the Seonix plugin and MCP client configuration.
 
+## 1.4.5 - 2026-12-22
+
+Texts only, no tool changes.
+
+- New plugin description and README, written for someone who sees Seonix in a directory for the first time: what to ask, what you get, what needs a yes, plans and limits.
+- Skills: connecting Google through `google_status` and `google_connect_link`; `plan_required` covers every tool where Seonix's own AI or paid data does the work. `seonix-content` names `generate_article` for users who want Seonix to write the article.
+- No web addresses in the plugin folder outside its README and the link fields of the manifests (the Claude directory can stop an update of a live plugin for them). `SECURITY.md` lives only in the repository root; the OpenAI review cases and release notes moved to `scripts/openai-submission.json` and `make codex-zip` puts them into the ZIP. `make validate` checks this.
+- Root README: the current tool list, the Claude directory link.
+
 ## 1.4.4 - 2026-12-22
 
 Skills only, no tool changes.
