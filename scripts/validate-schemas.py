@@ -141,6 +141,8 @@ COMMAND_TEXT = [
     (r"\bwindow\.(?:top|location|open)\b", "code that looks like an address"),
 ]
 
+SERVER_INSTRUCTIONS = r"(?i)\bget_playbook\b|\blist_playbooks\b|\bplaybooks?\b|seonix://|get_blog_integration_guide|served by the server|live on the server"
+
 
 def main() -> int:
     ok = True
@@ -207,6 +209,12 @@ def main() -> int:
             m = re.search(pattern, text)
             if m:
                 cross.append(f"{rel}: {what} ({m.group(0)!r})")
+        # Claude directory rule "Needs a person's approval" (refused 1.4.3):
+        # skills must not send Claude to fetch its procedures from the server.
+        if rel.startswith("skills/"):
+            m = re.search(SERVER_INSTRUCTIONS, text)
+            if m:
+                cross.append(f"{rel}: points the agent at instructions served by the server ({m.group(0)!r})")
     skill = oai.get("onboardingSkill")
     if skill and not (ROOT / skill).is_file():
         cross.append(f"onboardingSkill -> {skill} not found")

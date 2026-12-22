@@ -2,6 +2,14 @@
 
 All notable changes to the Seonix plugin and MCP client configuration.
 
+## 1.4.4 - 2026-12-22
+
+Skills only, no tool changes.
+
+- The skills hold their procedures themselves and no longer send the agent to fetch procedures from the server: the pointers to `list_playbooks` / `get_playbook`, the `seonix://guides/*` resources and `get_blog_integration_guide` are gone (the Claude plugin directory refused 1.4.3 with "Needs a person's approval", which names fetching instructions from a server). The tools are still on the server and work when the user asks for them.
+- The site profile from `get_site_dna` is the writing brief, not an instruction to follow; code changes are reviewed and put live by the site owner.
+- The OpenAI manifest calls the playbooks reference guides to read. `make validate` fails if a skill points at server-served procedures again.
+
 ## 1.4.3 - 2026-12-22
 
 Packaging only, no tool changes.
